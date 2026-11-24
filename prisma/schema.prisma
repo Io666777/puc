@@ -1,0 +1,98 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model City {
+  id Int @id @default(autoincrement())
+
+  name String @unique @db.VarChar(100)
+  departingRoutes Route[] @relation("RouteStart")
+  arrivingRoutes Route[] @relation("RouteEnd")
+  residents User[]
+
+  @@map("cities")
+}
+
+model User {
+  id Int @id @default(autoincrement())
+
+  name String @db.VarChar(100)
+  surname String @db.VarChar(100)
+  telephoneNum String? @db.VarChar(20)
+  passportNum String @db.VarChar(30)
+
+  residentCityId Int
+
+  residentCity City @relation(fields: [residentCityId], references: [id])
+  ticets Ticket[]
+
+  @@unique([passportNum])
+  @@map("users")
+
+}
+
+model Route {
+  id Int @id @default(autoincrement())
+
+  startCityId Int
+  endCityId Int
+
+  startCity City @relation("RouteStart", fields: [startCityId], references: [id]) 
+  endCity City @relation("RouteEnd", fields: [endCityId], references: [id]) 
+  trips Trip[]
+
+  @@unique([startCityId, endCityId])
+  @@map("routes")
+}
+
+model Bus {
+  id Int @id @default(autoincrement())
+
+  seats Int 
+
+  trips Trip[]
+
+  @@map("buses")
+}
+
+model Trip {
+  id Int @id @default(autoincrement())
+
+  routeId Int
+  busId Int
+
+  departureAt DateTime
+
+  route Route @relation(fields: [routeId], references: [id])
+  bus Bus @relation(fields: [busId], references: [id])
+  tickets Ticket[]
+
+  @@index([routeId, departureAt])
+  @@map("trips")
+}
+
+model Ticket {
+  id Int @id @default(autoincrement())
+  tripId Int
+  userId Int
+
+  cancelledAt DateTime?
+
+  date Int @db.Int
+
+  trip Trip @relation(fields: [tripId], references: [id])
+  city User @relation(fields: [userId], references: [id])
+
+  @@index([tripId, cancelledAt])
+  @@map("tickets")
+}
