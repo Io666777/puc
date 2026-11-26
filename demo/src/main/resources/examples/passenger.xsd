@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="passenger" type="PassengerXml"/>
+
+    <xs:complexType name="PassengerXml">
+        <xs:sequence>
+            <xs:element name="name" type="NonEmptyText"/>
+            <xs:element name="patronymic" type="NonEmptyText"/>
+            <xs:element name="surname" type="NonEmptyText"/>
+            <xs:element name="telephoneNum" type="NonEmptyText"/>
+            <xs:element name="passportSeries" type="NonEmptyText"/>
+            <xs:element name="passportNumber" type="NonEmptyText"/>
+            <xs:element name="residentCityId" type="CityId"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="NonEmptyText">
+        <xs:restriction base="xs:token">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="CityId">
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

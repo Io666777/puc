@@ -17,8 +17,16 @@ repositories {
 	mavenCentral()
 }
 
+configurations {
+    xjc
+}
+
 dependencies {
+    implementation 'jakarta.xml.bind:jakarta.xml.bind-api'
+    runtimeOnly 'org.glassfish.jaxb:jaxb-runtime'
+    xjc 'org.glassfish.jaxb:jaxb-xjc:4.0.5'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-flyway'
 	runtimeOnly 'org.flywaydb:flyway-mysql'
@@ -29,4 +37,25 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+def passengerXsd = layout.projectDirectory.file('src/main/resources/examples/passenger.xsd')
+def generatedJaxb = layout.buildDirectory.dir('generated/sources/xjc/java')
+
+sourceSets.main.java.srcDir(generatedJaxb)
+
+tasks.register('generateJaxb', JavaExec) {
+    classpath = configurations.xjc
+    mainClass = 'com.sun.tools.xjc.XJCFacade'
+    inputs.file(passengerXsd)
+    outputs.dir(generatedJaxb)
+    args '-d', generatedJaxb.get().asFile.absolutePath,
+         '-p', 'com.example.demo.xml', passengerXsd.asFile.absolutePath
+    doFirst {
+        generatedJaxb.get().asFile.mkdirs()
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn tasks.named('generateJaxb')
 }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Автобусные билеты</title>
+    <link rel="stylesheet" href="/booking.css">
+    <script src="/booking.js" defer></script>
+</head>
+<body>
+<main>
+    <h1 th:text="${admin == true ? 'Управление рейсами и касса' : 'Автобусные билеты'}">Автобусные билеты</h1>
+    <div id="admin-tools" th:if="${admin}">
+        <section>
+            <h2>Создать маршрут</h2>
+            <form id="create-route" class="fields">
+                <label>Откуда <select name="startCityId" required></select></label>
+                <label>Куда <select name="endCityId" required></select></label>
+                <button>Создать маршрут</button>
+            </form>
+            <p id="route-status" role="status"></p>
+        </section>
+        <section>
+            <h2>Назначить рейс</h2>
+            <form id="create-trip" class="fields">
+                <label>Маршрут <select name="routeId" required></select></label>
+                <label>Автобус <select name="busId" required></select></label>
+                <label>Отправление <input name="departureAt" type="datetime-local" required></label>
+                <button>Создать рейс</button>
+            </form>
+            <p id="trip-status" role="status"></p>
+        </section>
+        <section>
+            <h2>Отменить по номеру</h2>
+            <form id="cancel" class="fields">
+                <label>Номер билета <input name="ticketId" type="number" min="1" max="2147483647" required></label>
+                <button class="secondary danger">Отменить билет</button>
+            </form>
+            <p id="cancel-status" role="status"></p>
+        </section>
+    </div>
+    <section th:if="${admin}">
+        <h2>Пассажиры, купившие билеты</h2>
+        <p id="buyer-status" role="status"></p>
+        <ul id="buyers" class="cards"></ul>
+    </section>
+    <th:block th:unless="${admin}">
+    <section>
+        <h2>Поиск билетов</h2>
+        <form id="search" class="fields">
+            <label>Поиск по городам <input id="query" type="search" placeholder="Например, Минск Брест"></label>
+            <label>Откуда <select id="filter-start"></select></label>
+            <label>Куда <select id="filter-end"></select></label>
+            <label>Дата поездки <input id="date" type="date"></label>
+            <button>Найти</button>
+        </form>
+        <p id="search-status" role="status"></p>
+        <ul id="trips" class="cards"></ul>
+    </section>
+    <section id="booking" hidden>
+        <h2>Подтверждение покупки</h2>
+        <p id="selection"></p>
+        <form id="purchase">
+            <fieldset class="fields">
+                <legend>Данные пассажира</legend>
+                <label>Фамилия <input name="surname" maxlength="100" required></label>
+                <label>Имя <input name="name" maxlength="100" required></label>
+                <label>Отчество <input name="patronymic" maxlength="100" required></label>
+                <label>Телефон <input name="telephoneNum" type="tel" maxlength="20" required></label>
+                <label>Серия паспорта <input name="passportSeries" maxlength="9" required></label>
+                <label>Номер паспорта <input name="passportNumber" inputmode="numeric" pattern="[0-9]+" maxlength="20" required></label>
+                <label>Город проживания <select name="residentCityId" id="city" required></select></label>
+            </fieldset>
+            <div class="actions">
+                <button type="submit">Подтвердить покупку</button>
+                <button type="button" id="close-booking" class="secondary">Закрыть</button>
+            </div>
+        </form>
+        <p id="purchase-status" role="status"></p>
+    </section>
+    <section id="purchased" hidden>
+        <h2>Купленные билеты</h2>
+        <ul id="purchased-tickets" class="cards"></ul>
+    </section>
+    <p id="ticket-status" role="status"></p>
+    </th:block>
+</main>
+</body>
+</html>

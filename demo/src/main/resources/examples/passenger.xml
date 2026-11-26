@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<passenger>
+    <name>Иван</name>
+    <patronymic>Иванович</patronymic>
+    <surname>Иванов</surname>
+    <telephoneNum>+375291234567</telephoneNum>
+    <passportSeries>AB</passportSeries>
+    <passportNumber>0012345</passportNumber>
+    <residentCityId>1</residentCityId>
+</passenger>

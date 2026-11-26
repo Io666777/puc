@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #eef4f4; color: #142d32; font-family: system-ui, sans-serif; }
+main { width: min(76rem, calc(100% - 2rem)); margin: 2rem auto; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.04em; }
+h2 { margin-top: 0; font-size: 1.25rem; }
+h3 { margin: 0; font-size: 1.05rem; }
+section { min-width: 0; margin-block: 1rem; padding: 1.2rem; border: 1px solid #d1dede; border-radius: .8rem; background: white; }
+#admin-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; }
+#admin-tools section { margin: 0; }
+.fields { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; }
+.fields label { flex: 1 1 9rem; min-width: 0; }
+#query { min-width: 0; }
+fieldset { margin: 0 0 1rem; padding: 1rem; min-width: 0; border: 1px solid #d1dede; border-radius: .5rem; }
+label { display: grid; gap: .35rem; font-weight: 550; }
+input, select, button { font: inherit; border: 1px solid #809c9e; border-radius: .4rem; padding: .55rem .7rem; }
+input, select { width: 100%; min-height: 2.65rem; background: white; }
+button { cursor: pointer; color: white; background: #17575b; border-color: #17575b; }
+button:disabled { cursor: default; opacity: .55; }
+button.secondary { color: #17575b; background: white; }
+button.danger { color: #95282e; border-color: #a9595d; }
+:focus-visible { outline: 2px solid #2167a0; outline-offset: 3px; }
+.cards { display: grid; gap: .65rem; padding: 0; list-style: none; }
+.cards li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem; border: 1px solid #d1dede; border-radius: .55rem; background: #f7faf9; }
+.cards p { margin: .35rem 0 0; }
+.muted { color: #425d60; }
+p[role="status"]:empty, ul:empty { display: none; }
+
+#buyers .buyer-card { display: block; }
+.buyer-tickets { display: grid; gap: .5rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+#buyers .buyer-tickets li { padding: .65rem; background: white; }
+.admin-ticket { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; text-align: left; }
+.admin-ticket:hover { background: #f0f6f6; }
+.danger-label { color: #95282e; }

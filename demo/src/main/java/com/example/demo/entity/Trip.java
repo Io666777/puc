@@ -1,6 +1,8 @@
 package com.example.demo.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -12,6 +14,7 @@ import java.time.LocalDateTime;
 public class Trip {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @ManyToOne
@@ -25,6 +28,12 @@ public class Trip {
     private LocalDateTime departureAt;
 
     protected Trip() {
+    }
+
+    public Trip(Route route, Bus bus, LocalDateTime departureAt) {
+        this.route = route;
+        this.bus = bus;
+        this.departureAt = departureAt;
     }
 
     public Integer getId() {
