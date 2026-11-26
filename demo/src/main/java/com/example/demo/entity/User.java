@@ -1,6 +1,8 @@
 package com.example.demo.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -11,18 +13,32 @@ import jakarta.persistence.Table;
 public class User {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     private String name;
     private String surname;
     private String telephoneNum;
-    protected String passportNum;
+    private String passportNum;
 
     @ManyToOne
     @JoinColumn(name = "residentCityId")
     private City residentCity;
 
     protected User() {
+    }
+
+    public User(String name, String surname, String telephoneNum, String passportNum, City residentCity) {
+        updateDetails(name, surname, telephoneNum, passportNum, residentCity);
+    }
+
+    public void updateDetails(
+            String name, String surname, String telephoneNum, String passportNum, City residentCity) {
+        this.name = name;
+        this.surname = surname;
+        this.telephoneNum = telephoneNum;
+        this.passportNum = passportNum;
+        this.residentCity = residentCity;
     }
 
     public Integer getId() {
@@ -39,7 +55,7 @@ public class User {
 
     public String getTelephoneNum() {
         return telephoneNum;
-    }    
+    }
 
     private String getPassportNum() {
         return passportNum;
